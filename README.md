@@ -1,5 +1,9 @@
 # 🍬 Sweet Shop Management System
 
+#### 4\. Production Deployed Link
+
+- **Frontend App:** [https://sweet-shop-management-rose.vercel.app](https://sweet-shop-management-rose.vercel.app)
+
 ## 📋 Project Overview
 
 A full-stack **Sweet Shop Management System** built with Node.js, Express, MongoDB, and React. This application allows sweet shop owners to manage their inventory, track sales, and provide customers with an online platform to browse and purchase sweets.
@@ -165,11 +169,11 @@ cd sweet-shop-management
 
 ```bash
  cd frontend
-   # Install dependencies  npm install
-    # Update API URL in services/api.js if needed
-     # The default is set to http://localhost:3001 for development
-       # Start the development server
-        npm start  `
+ # Install dependencies  npm install
+ # Update API URL in services/api.js if needed
+ # The default is set to http://localhost:3001 for development
+ # Start the development server
+ npm start  `
 ```
 
 #### 4\. Access the Application
