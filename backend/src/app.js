@@ -19,26 +19,25 @@ app.use(express.urlencoded({ extended: false }));
 // CORS Configuration for Development & Production
 const allowedOrigins = process.env.NODE_ENV === 'production'
   ? [process.env.FRONTEND_URL] // Your deployed frontend URL
-  : ['http://localhost:3000', 'http://127.0.0.1:3000']; // Development URLs
+  : ['http://localhost:3000']; // Development URLs
 
-app.use(cors({
+const corsOptions = {
   origin: function (origin, callback) {
-    // Allow server-to-server, curl, Postman
     if (!origin) return callback(null, true);
 
     if (allowedOrigins.includes(origin)) {
-      return callback(null, true); // ✅ ALLOW
+      return callback(null, true);
     }
 
-    // ❌ Deny silently (do NOT throw)
     return callback(null, false);
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
-}));
+};
 
-app.options(/.*/, cors());
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 // Test route
 app.get('/api/test', (req, res) => {
