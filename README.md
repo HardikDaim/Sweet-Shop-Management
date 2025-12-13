@@ -103,9 +103,69 @@ The goal of this kata was to design, build, and test a complete full-stack appli
 📁 Project Structure
 --------------------
 
-text
+sweet-shop-management/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js
+│   │   ├── controllers/
+│   │   │   ├── authController.js
+│   │   │   ├── sweetController.js
+│   │   │   └── inventoryController.js
+│   │   ├── middleware/
+│   │   │   ├── auth.js
+│   │   │   └── errorHandler.js
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   └── Sweet.js
+│   │   ├── routes/
+│   │   │   ├── auth.js
+│   │   │   ├── sweets.js
+│   │   │   └── inventory.js
+│   │   ├── tests/
+│   │   │   ├── auth.test.js
+│   │   │   └── sweets.test.js
+│   │   └── app.js
+│   ├── seed.js
+│   ├── seed-sweets.js
+│   ├── .env
+│   ├── package.json
+│   └── vercel.json
+├── frontend/
+│   ├── public/
+│   │   ├── index.html
+│   │   └── favicon.ico
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── SweetCard.jsx
+│   │   │   ├── SearchBar.jsx
+│   │   │   ├── SweetForm.jsx
+│   │   │   └── AdminPanel.jsx
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   └── AdminDashboard.jsx
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.jsx
+│   ├── .env
+│   └── package.json
+├── screenshots/
+│   ├── login.png
+│   ├── register.png
+│   ├── dashboard.png
+│   ├── admin-panel.png
+│   ├── sweet-card.png
+│   └── sweet-form.png
+├── README.md
+└── .gitignore
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   sweet-shop-management/  ├── backend/  │   ├── src/  │   │   ├── config/           # Database configuration  │   │   ├── controllers/      # Route controllers  │   │   ├── middleware/       # Auth and error middleware  │   │   ├── models/          # MongoDB schemas  │   │   ├── routes/          # API route definitions  │   │   ├── tests/           # Test files  │   │   └── app.js           # Main application file  │         ├── seed-sweets.js       # Sweet data seeding script  │   ├── .env                 # Environment variables  │   └── package.json  └── frontend/      ├── src/      │   ├── components/      # Reusable components      │   ├── context/         # React context providers      │   ├── pages/           # Page components      │   ├── services/        # API service functions      │   ├── App.jsx          # Main app component      │   └── index.jsx        # Entry point      ├── tailwind.config.js   # Tailwind configuration      └── package.json   `
 
 🚀 Getting Started
 ------------------
@@ -125,19 +185,19 @@ Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQL
 
 bash
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   git clone https://github.com/yourusername/sweet-shop-management.git  cd sweet-shop-management   `
+`   git clone https://github.com/yourusername/sweet-shop-management.git  cd sweet-shop-management   `
 
 #### 2\. Backend Setup
 
 bash
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   cd backend  # Install dependencies  npm install  # Create environment file  cp .env.example .env  # Edit .env file with your MongoDB Atlas URI  # MONGODB_URI=your_mongodb_connection_string  # JWT_SECRET=your_secret_key  # PORT=3001  # Seed the database with admin user  node seed.js  # Seed sample sweets data  node seed-sweets.js  # Start the development server  npm run dev   `
+`   cd backend  # Install dependencies  npm install  # Create environment file  cp .env.example .env  # Edit .env file with your MongoDB Atlas URI  # MONGODB_URI=your_mongodb_connection_string  # JWT_SECRET=your_secret_key  # PORT=3001  # Seed the database with admin user  node seed.js  # Seed sample sweets data  node seed-sweets.js  # Start the development server  npm run dev   `
 
 #### 3\. Frontend Setup
 
 bash
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   cd frontend  # Install dependencies  npm install  # Update API URL in services/api.js if needed  # The default is set to http://localhost:3001 for development  # Start the development server  npm start   `
+`   cd frontend  # Install dependencies  npm install  # Update API URL in services/api.js if needed  # The default is set to http://localhost:3001 for development  # Start the development server  npm start   `
 
 #### 4\. Access the Application
 
@@ -234,7 +294,8 @@ Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQL
 
 ### Backend Deployment (Vercel Serverless Functions)
 
-1.  javascript// At the end of app.jsmodule.exports = app;
+1.  javascript
+        // At the end of app.jsmodule.exports = app;
     
     *   Update backend/src/app.js to export the Express app:
         
@@ -278,13 +339,13 @@ Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQL
 
 bash
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   cd backend  npm test   `
+`   cd backend  npm test   `
 
 ### Test Coverage
 
 bash
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   cd backend  npm run test:coverage   `
+`   cd backend  npm run test:coverage   `
 
 🤖 My AI Usage
 --------------
@@ -370,7 +431,7 @@ Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQL
 
 javascript
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   // DeepSeek identified the issue with async/await in Mongoose middleware  // Original problematic code:  userSchema.pre('save', async function(next) {    if (!this.isModified('password')) return next();    // async operations  });  // DeepSeek suggested fix (callback pattern):  userSchema.pre('save', function(next) {    const user = this;    if (!user.isModified('password')) return next();    bcrypt.genSalt(10, (err, salt) => {      if (err) return next(err);      bcrypt.hash(user.password, salt, (err, hash) => {        if (err) return next(err);        user.password = hash;        next();      });    });  });   `
+`   // DeepSeek identified the issue with async/await in Mongoose middleware  // Original problematic code:  userSchema.pre('save', async function(next) {    if (!this.isModified('password')) return next();    // async operations  });  // DeepSeek suggested fix (callback pattern):  userSchema.pre('save', function(next) {    const user = this;    if (!user.isModified('password')) return next();    bcrypt.genSalt(10, (err, salt) => {      if (err) return next(err);      bcrypt.hash(user.password, salt, (err, hash) => {        if (err) return next(err);        user.password = hash;        next();      });    });  });   `
 
 #### **Complete API Service Structure**
 
