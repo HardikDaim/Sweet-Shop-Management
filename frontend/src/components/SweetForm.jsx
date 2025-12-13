@@ -88,7 +88,7 @@ const SweetForm = ({ isOpen, onClose, onSubmit, initialData = null }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-xl shadow-2xl w-full max-w-[90vh] max-h-[90vh] overflow-y-scroll">
         <div className="p-6">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold text-gray-800">
@@ -96,7 +96,7 @@ const SweetForm = ({ isOpen, onClose, onSubmit, initialData = null }) => {
             </h2>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-full transition"
+              className="p-2 hover:bg-gray-100 rounded-full transition cursor-pointer"
             >
               <FaTimes className="text-gray-500" />
             </button>
@@ -237,14 +237,14 @@ const SweetForm = ({ isOpen, onClose, onSubmit, initialData = null }) => {
             <div className="flex space-x-3 pt-4">
               <button
                 type="submit"
-                className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition cursor-pointer"
               >
                 {initialData ? 'Update Sweet' : 'Add Sweet'}
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition"
+                className="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition cursor-pointer"
               >
                 Cancel
               </button>

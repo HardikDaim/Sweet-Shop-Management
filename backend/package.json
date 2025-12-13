@@ -2,9 +2,9 @@
   "name": "backend",
   "version": "1.0.0",
   "main": "src/app.js",
-  "scripts": {
-    "start": "node src/app.js",
-    "dev": "nodemon src/app.js",
+   "scripts": {
+    "start": "NODE_ENV=production node src/app.js",
+    "dev": "NODE_ENV=development nodemon src/app.js",
     "test": "jest --watchAll",
     "test:coverage": "jest --coverage"
   },

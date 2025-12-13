@@ -1,13 +1,18 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3001/api';
+// Dynamic API URL based on environment
+const API_URL = process.env.NODE_ENV === 'production'
+  ? process.env.REACT_APP_API_URL || 'https://your-backend-app.vercel.app'
+  : 'http://localhost:3001';
 
-// Create axios instance
+// console.log('API URL:', API_URL); // Debug log
+
 const api = axios.create({
   baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json',
   },
+  withCredentials: true // Important for sending cookies/tokens
 });
 
 // Request interceptor to add token
@@ -40,19 +45,19 @@ api.interceptors.response.use(
 
 // Auth API
 export const authAPI = {
-  register: (userData) => api.post('/auth/register', userData),
-  login: (credentials) => api.post('/auth/login', credentials),
-  logout: () => api.post('/auth/logout'),
+  register: (userData) => api.post('/api/auth/register', userData),
+  login: (credentials) => api.post('/api/auth/login', credentials),
+  logout: () => api.post('/api/auth/logout'),
 };
 
 // Sweets API
 export const sweetsAPI = {
-  getAll: () => api.get('/sweets'),
-  search: (params) => api.get('/sweets/search', { params }),
-  getById: (id) => api.get(`/sweets/${id}`),
-  create: (sweetData) => api.post('/sweets', sweetData),
-  update: (id, sweetData) => api.put(`/sweets/${id}`, sweetData),
-  delete: (id) => api.delete(`/sweets/${id}`),
-  purchase: (id) => api.post(`/sweets/${id}/purchase`),
-  restock: (id, quantity) => api.post(`/sweets/${id}/restock`, { quantity }),
+  getAll: () => api.get('/api/sweets'),
+  search: (params) => api.get('/api/sweets/search', { params }),
+  getById: (id) => api.get(`/api/sweets/${id}`),
+  create: (sweetData) => api.post('/api/sweets', sweetData),
+  update: (id, sweetData) => api.put(`/api/sweets/${id}`, sweetData),
+  delete: (id) => api.delete(`/api/sweets/${id}`),
+  purchase: (id) => api.post(`/api/sweets/${id}/purchase`),
+  restock: (id, quantity) => api.post(`/api/sweets/${id}/restock`, { quantity }),
 };
